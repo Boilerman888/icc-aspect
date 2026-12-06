@@ -1,5 +1,12 @@
 # Istoric versiuni
 
+## v1.14.0 – 06.12.2026
+- `intrebari.js`: ferestrele vin pe rând (Ion, 06.12). Se vede doar cea mai nouă (cele urgente înainte), cu „încă N” în colț
+  în locul săgeților „1/3”; după „Am citit”, „Trimite” sau „Mai târziu” vine următoarea.
+- „Mai târziu” (și X, Esc, clic lângă fereastră) amână doar fereastra de pe ecran, nu pe toate; ea revine la ora fixă următoare.
+- Fiecare fereastră se notează „arătată” abia când apare pe ecran, deci una nevăzută revine și după reîncărcarea paginii.
+- Fără migrație: folosește aceleași funcții (`afisat`, `trimite`).
+
 ## v1.13.0 – 26.11.2026
 - `intrebari.js`: anunțuri (Ion, 26.11). Un set cu `anunt = true` apare în aceeași fereastră ca întrebările, cu textul anunțului
   și două butoane: „Citește mai târziu” (revine la ora fixă următoare) și „Am citit” (Ion vede ora la „Răspunsuri noi”).

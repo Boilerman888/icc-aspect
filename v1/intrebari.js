@@ -4,6 +4,7 @@
 //   • în antet, lângă cercul cu inițiale, eticheta „N seturi de întrebări”; un clic deschide formularul oricând;
 //   • pe calculator (ecran lat și maus) formularul apare singur, o dată la orele 10:00, 13:00 și 15:00 (ora României),
 //     doar în tabul la care se uită omul; „Mai târziu” îl amână până la ora fixă următoare;
+//   • ferestrele vin pe rând (Ion, 06.12.2026): se vede doar cea mai nouă, cu „încă N”; „Mai târziu” amână doar fereastra de pe ecran;
 //   • „Trimite” trimite tot ce e completat, chiar dacă nu e tot (Ion, 26.11.2026): răspunsurile trimise ies din formular,
 //     întrebările rămase revin ca listă restrânsă la orele fixe; „Istoricul meu” arată răspunsurile deja trimise;
 //   • pe telefon și tabletă nu apare nimic singur: o bară sub antet cu „Răspunde”, care deschide formularul ca foaie de jos.
@@ -263,11 +264,19 @@ class IccIntrebari extends HTMLElement {
     bara.querySelector('[data-r]').onclick = () => this.deschide(false);
   }
   // ---- formularul ----
+  // Regula lui Ion (06.12.2026): ferestrele se citesc pe rând, nu toate odată: se vede doar cea mai nouă (cele urgente înainte),
+  // „încă N” spune câte mai așteaptă; după un buton vine următoarea. Fiecare se notează „arătată” abia când apare pe ecran,
+  // ca una nevăzută să revină și după o reîncărcare a paginii.
   deschide(automat) {
-    const lista = this.seturi(); if (!lista.length) return;
-    this._lista = lista.map((s) => s.id); this._idx = 0;
-    if (automat) this.rpc('afisat', { p_seturi: this._lista, p_amana: false }).then(({ error }) => error && console.warn(error.message));
+    const lista = [...this.seturi()].sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || String(b.creat_la || '').localeCompare(String(a.creat_la || '')));
+    if (!lista.length) return;
+    this._lista = lista.map((s) => s.id); this._idx = 0; this._auto = !!automat; this._aratate = new Set();
     this._arata();
+  }
+  _marcheaza(s) {
+    if (!this._auto || this._aratate?.has(s.id)) return;
+    this._aratate.add(s.id);
+    this.rpc('afisat', { p_seturi: [s.id], p_amana: false }).then(({ error }) => error && console.warn(error.message));
   }
   _set() { return this.seturi().find((s) => s.id === this._lista?.[this._idx]); }
   _altTab(s) {
@@ -278,7 +287,7 @@ class IccIntrebari extends HTMLElement {
     const s = this._set(); if (!s) return this.inchide();
     const alt = this._altTab(s);
     if (!alt && s.deschis_in?.tab !== TAB) this.rpc('deschis_in', { p_set: s.id, p_tab: TAB, p_app: this._app }).then(() => {});
-    this._deschis = { tip: 'set', id: s.id };
+    this._deschis = { tip: 'set', id: s.id }; this._marcheaza(s);
     if (s.anunt) return this._arataAnunt(s);
     this._ciorna = { ...(s.ciorna || {}) };
     const calc = DESEN.matches; const tt = termenText(s.termen); const total = this._lista.length;
@@ -296,7 +305,7 @@ class IccIntrebari extends HTMLElement {
           <div class="icq-meta"><span class="icq-tag">de la ${esc(s.de_la)}</span>${s.subiect ? `<span class="icq-tag">${esc(s.subiect)}</span>` : ''}
           ${tt ? `<span class="icq-tag ${tt[1]}">${SVG(I.ceas, 12)} termen ${esc(tt[0])}</span>` : ''}${s.urgent ? '<span class="icq-tag rosu">urgent</span>' : ''}
           <span>${nq} ${nq === 1 ? 'întrebare' : 'întrebări'}${nt ? (nq === 1 ? ' rămasă' : ' rămase') : ''}</span>${nt ? `<span class="icq-tag verde">${SVG(I.ok, 12)} ${nt} ${nt === 1 ? 'trimisă' : 'trimise'}</span>` : ''}</div></div>
-        ${total > 1 ? `<div class="icq-nav"><button type="button" class="icq-ib" data-st ${this._idx ? '' : 'disabled'} aria-label="Setul anterior">${SVG(I.st)}</button>${this._idx + 1}/${total}<button type="button" class="icq-ib" data-dr ${this._idx < total - 1 ? '' : 'disabled'} aria-label="Setul următor">${SVG(I.dr)}</button></div>` : ''}
+        ${total > 1 ? `<span class="icq-nav icq-rest" title="Le vezi pe rând, după ce termini cu acesta">încă ${total - 1}</span>` : ''}
         <button type="button" class="icq-ib" data-x aria-label="Închide (răspund mai târziu)">${SVG(I.x)}</button></div>
       <div class="icq-bd">
         ${alt ? `<div class="icq-alt">Completezi deja acest set în <b>${esc(alt.app || 'altă aplicație')}</b> (alt tab). <button type="button" class="icq-b" data-preia>Continuă aici</button></div>` : ''}
@@ -313,8 +322,6 @@ class IccIntrebari extends HTMLElement {
     const f = v.firstElementChild;
     v.addEventListener('mousedown', (e) => { if (e.target === v && calc) this.amana(); });
     f.querySelector('[data-x]').onclick = () => this.amana();
-    f.querySelector('[data-st]')?.addEventListener('click', () => { this._elibereaza(); this._idx--; this._arata(); });
-    f.querySelector('[data-dr]')?.addEventListener('click', () => { this._elibereaza(); this._idx++; this._arata(); });
     f.querySelector('[data-preia]')?.addEventListener('click', async () => { await this.rpc('deschis_in', { p_set: s.id, p_tab: TAB, p_app: this._app }); s.deschis_in = { tab: TAB }; this._arata(); });
     f.querySelector('[data-amana]').onclick = () => this.amana();
     f.querySelector('[data-istoric]')?.addEventListener('click', async () => { await this._golesteCiorna(); this._elibereaza(); this.deschideIstoric(); });
@@ -338,7 +345,7 @@ class IccIntrebari extends HTMLElement {
       <div class="icq-hd"><span class="ic">${SVG(I.anunt, 17)}</span>
         <div class="tt"><h3 id="icq-t">${esc(s.titlu)}</h3>
           <div class="icq-meta"><span class="icq-tag">Anunț</span><span class="icq-tag">de la ${esc(s.de_la)}</span>${s.urgent ? '<span class="icq-tag rosu">urgent</span>' : ''}<span>${cand(s.creat_la)}</span></div></div>
-        ${total > 1 ? `<div class="icq-nav"><button type="button" class="icq-ib" data-st ${this._idx ? '' : 'disabled'} aria-label="Anterior">${SVG(I.st)}</button>${this._idx + 1}/${total}<button type="button" class="icq-ib" data-dr ${this._idx < total - 1 ? '' : 'disabled'} aria-label="Următor">${SVG(I.dr)}</button></div>` : ''}
+        ${total > 1 ? `<span class="icq-nav icq-rest" title="Le vezi pe rând, după ce termini cu acesta">încă ${total - 1}</span>` : ''}
         <button type="button" class="icq-ib" data-x aria-label="Închide (citesc mai târziu)">${SVG(I.x)}</button></div>
       <div class="icq-bd"><div class="icq-anunt">${cuLinkuri(s.descriere)}</div>
         ${leg ? `<a class="icq-b" style="align-self:flex-start" href="${esc(leg)}" target="_blank" rel="noopener">${SVG(I.ext, 14)} Deschide</a>` : ''}</div>
@@ -351,8 +358,6 @@ class IccIntrebari extends HTMLElement {
     v.addEventListener('mousedown', (e) => { if (e.target === v && calc) this.amana(); });
     f.querySelector('[data-x]').onclick = () => this.amana();
     f.querySelector('[data-amana]').onclick = () => this.amana();
-    f.querySelector('[data-st]')?.addEventListener('click', () => { this._idx--; this._arata(); });
-    f.querySelector('[data-dr]')?.addEventListener('click', () => { this._idx++; this._arata(); });
     f.querySelector('[data-citit]').onclick = async (e) => {
       const b = e.currentTarget; b.disabled = true;
       const cheie = intrebariReale(s)[0]?.cheie || 'citit';
@@ -406,13 +411,17 @@ class IccIntrebari extends HTMLElement {
     const st = document.querySelector('[data-stare]');
     if (st) st.textContent = error ? 'Nu s-a salvat: ' + error.message : 'Ciorna e salvată ' + hm(new Date().toISOString());
   }
+  // „Mai târziu” amână doar fereastra de pe ecran (Ion, 06.12.2026); următoarea vine imediat, la rând
   async amana() {
     await this._golesteCiorna();
-    const ids = this._lista || [];
-    this._elibereaza(); this.inchide();
-    if (ids.length) await this.rpc('afisat', { p_seturi: ids, p_amana: true });
+    const s = this._set();
+    this._elibereaza();
+    if (s) await this.rpc('afisat', { p_seturi: [s.id], p_amana: true });
+    this._lista = (this._lista || []).filter((id) => id !== s?.id); this._idx = 0;
     const urm = this._date?.urmatoarea_ora;
-    this._toast(DESEN.matches && urm ? `Te întreb din nou ${cand(urm)}. Eticheta din antet rămâne.` : 'Răspunsurile tale sunt salvate. Le găsești la eticheta din antet.');
+    const text = DESEN.matches && urm ? `Revine ${cand(urm)}. Eticheta din antet rămâne.` : 'Salvat. Îl găsești la eticheta din antet.';
+    if (this._lista.length) { this._arata(); this._toast(text); return; }
+    this.inchide(); this._toast(text);
   }
   // Un singur buton „Trimite” (Ion, 26.11.2026): pleacă tot ce e completat; restul rămâne și revine la orele fixe.
   async _trimite(f, s) {
