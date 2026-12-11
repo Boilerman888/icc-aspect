@@ -255,7 +255,15 @@ class IccIntrebari extends HTMLElement {
     if (DESEN.matches || !n) { bara?.remove(); return; }
     const ant = document.querySelector('header');
     if (!bara) { bara = document.createElement('div'); bara.className = 'icq icq-bara'; ant ? ant.after(bara) : document.body.prepend(bara); }
-    bara.style.top = ant && /sticky|fixed/.test(getComputedStyle(ant).position) ? ant.offsetHeight + 'px' : '0px';
+    const sa = ant && getComputedStyle(ant);
+    bara.style.top = sa && /sticky|fixed/.test(sa.position) ? ant.offsetHeight + 'px' : '0px';
+    // v1.14.1 (Ion, 11.12.2026): bara stă SUB antet, ca meniurile deschise din antet (aplicațiile tale, contul) să o acopere.
+    // Un antet poziționat cu z-index își închide meniurile în stratul lui; bara primește un strat mai jos decât el.
+    if (sa && sa.position !== 'static') {
+      let z = parseInt(sa.zIndex, 10);
+      if (!Number.isFinite(z)) { z = 41; ant.style.zIndex = '41'; }   // antet lipit fără z-index: îi dăm unul, peste bară
+      bara.style.zIndex = String(Math.max(z - 1, 0));
+    } else bara.style.zIndex = '';
     bara.classList.toggle('urgent', urgent);
     const q = lista.filter((s) => !s.anunt).reduce((t, s) => t + ramase(s).length, 0); const na = lista.filter((s) => s.anunt).length;
     const txt = [q && `${q} ${q === 1 ? 'întrebare' : 'întrebări'}`, na && `${na === 1 ? 'un anunț' : na + ' anunțuri'}`].filter(Boolean).join(' și ');
