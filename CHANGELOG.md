@@ -1,5 +1,10 @@
 # Istoric versiuni
 
+## v1.14.1 – 11.12.2026 (reparație)
+- `intrebari.js`: pe telefon, bara „N întrebări de la Ion · Răspunde” nu mai acoperă meniul „Aplicațiile tale” (sau meniul contului)
+  deschis din antet (Ion, 11.12). Bara primește un strat imediat sub antet (z-index-ul antetului minus 1), deci meniurile din antet
+  stau deasupra ei. Antetele lipite fără z-index primesc 41.
+
 ## v1.14.0 – 06.12.2026
 - `intrebari.js`: ferestrele vin pe rând (Ion, 06.12). Se vede doar cea mai nouă (cele urgente înainte), cu „încă N” în colț
   în locul săgeților „1/3”; după „Am citit”, „Trimite” sau „Mai târziu” vine următoarea.
