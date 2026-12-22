@@ -1,0 +1,6 @@
+/* icc-aspect v2 – aspectul nou (ciornă, 22.12.2026). Culorile, colțurile și fonturile rămân cele din v1;
+   v2 adaugă așezarea ecranelor: meniu, listă, detaliu, casă, tablă de planificare.
+   Regulile din asezare.css se aplică doar sub clasa .icc2 (pusă pe <body>), ca o aplicație să poată trece
+   pagină cu pagină, fără să-i strice paginile vechi. */
+@import "../v1/tema.css";
+@import "./asezare.css";

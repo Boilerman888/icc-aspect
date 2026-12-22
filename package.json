@@ -6,6 +6,7 @@
   "type": "module",
   "files": [
     "v1",
+    "v2",
     "LICENSE",
     "NOTICE.md",
     "README.md",
@@ -24,7 +25,9 @@
     "./v1/tasker.js": "./v1/tasker.js",
     "./v1/mfa.js": "./v1/mfa.js",
     "./v1/doc.js": "./v1/doc.js",
-    "./v1/intrebari.js": "./v1/intrebari.js"
+    "./v1/intrebari.js": "./v1/intrebari.js",
+    "./v2/tema.css": "./v2/tema.css",
+    "./v2/asezare.css": "./v2/asezare.css"
   },
   "scripts": {
     "verifica": "node verifica.mjs"

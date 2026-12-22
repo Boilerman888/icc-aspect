@@ -1,5 +1,11 @@
 # Istoric versiuni
 
+## Ciornă, fără etichetă: v2 – 22.12.2026
+- Dosar nou `v2/`: așezarea comună a ecranelor (meniu, listă, fișă; coș și bon; tablă pe zile), peste jetoanele din v1.
+  `v2/tema.css` = tema din v1 plus `v2/asezare.css`. Nimic din v1 nu se schimbă.
+- Regulile v2 se aplică numai în interiorul clasei `.icc2`, deci o pagină veche din aceeași aplicație rămâne cum e.
+- Versiunea din `package.json` se urcă la 2.0.0 abia când aspectul e aprobat; până atunci nicio aplicație nu îl folosește.
+
 ## v1.14.1 – 11.12.2026 (reparație)
 - `intrebari.js`: pe telefon, bara „N întrebări de la Ion · Răspunde” nu mai acoperă meniul „Aplicațiile tale” (sau meniul contului)
   deschis din antet (Ion, 11.12). Bara primește un strat imediat sub antet (z-index-ul antetului minus 1), deci meniurile din antet
