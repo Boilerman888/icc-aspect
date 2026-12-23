@@ -110,7 +110,7 @@ icc-meniu { display: contents; }
 :root[data-aspect="2"] footer.foot { padding: 0 32px 24px; border: 0; text-align: left; font-size: 12.5px; color: var(--icc-muted-foreground); background: none; }
 
 /* ---------- 5. secțiuni: o linie subțire deasupra, nu cutie cu ramă și umbră ---------- */
-:root[data-aspect="2"] main :is(.card, .dash, .panel, .bloc, .card-dash, .chart, .fisa, .formular, .obiect, .obiect-mycms, .help-sec, .team-card, .rs-item) {
+:root[data-aspect="2"] main :is(.card, .dash, .panel, .bloc, .card-dash, .chart, .fisa, .formular, .obiect, .obiect-mycms, .help-sec, .team-card, .rs-item):not(:has(input[type=password])) {
   padding-inline: 0; border: 0; border-top: 1px solid var(--m2-linie); border-radius: 0; background: none; box-shadow: none;
 }
 
