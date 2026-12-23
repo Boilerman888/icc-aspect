@@ -1,0 +1,34 @@
+/* icc-aspect v2 · stil.css – doar stilul nou (scris, culori, butoane, linii), pentru aplicațiile care își păstrează meniul și așezarea (Service, Instalații).
+   Se aplică doar când pagina are <html data-aspect="2">. Se importă ULTIMUL, fără strat, ca să bată și clasele Tailwind de pe elemente:
+     @import "icc-aspect/v2/stil.css";
+   Nu mută, nu ascunde și nu redimensionează nimic: poziții, grile, mărimi de celule și meniuri rămân ale aplicației.
+   Aplicațiile cu meniul nou folosesc punte.css, nu fișierul acesta. */
+:root[data-aspect="2"] {
+  --font-sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif; --font-heading: var(--font-sans); --f-sans: var(--font-sans); --f-mono: var(--font-sans); --font-mono: var(--font-sans);
+  --icc-destructive: #b42318; --icc-destructive-foreground: #b42318; --icc-warning: #935a05; --icc-success: #0b7a4b;
+  --m2-rand: color-mix(in srgb, var(--icc-ink) 4%, transparent); --m2-ales: color-mix(in srgb, var(--icc-ink) 9%, transparent);
+  --m2-camp: color-mix(in srgb, var(--icc-ink) 6%, transparent); --m2-linie: var(--icc-border);
+  --sh-1: none; --sh-2: none;
+}
+:root[data-aspect="2"][data-theme="dark"] { --icc-destructive: #ff8f85; --icc-destructive-foreground: #ff8f85; --icc-warning: #f0b429; --icc-success: #4cc38a; }
+/* scrisul: Inter, mai strâns cu un fir, ca textele să încapă în aceleași locuri */
+:root[data-aspect="2"] :is(body, button, input, select, textarea, h1, h2, h3, h4) { font-family: var(--font-sans); letter-spacing: -.02em; }
+:root[data-aspect="2"] :is(.font-mono, .mono):not(pre, code) { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+/* antetul: aceeași bandă, cu linie subțire dedesubt; numele aplicației fără ramă */
+:root[data-aspect="2"] :is(header.top, #root > * > header, #root > header) { background: var(--icc-background); border-bottom: 1px solid var(--m2-linie); box-shadow: none; backdrop-filter: none; }
+:root[data-aspect="2"] [data-forma="pastila-antet"] { background: none; box-shadow: none; border-color: transparent; backdrop-filter: none; }
+:root[data-aspect="2"] icc-aplicatie > a[href]:last-of-type { border-color: transparent; border-radius: 8px; background: none; box-shadow: none; font-weight: 600; }
+:root[data-aspect="2"] icc-aplicatie > a[href]:last-of-type:hover { background: var(--m2-rand); }
+/* butoane: fără umbră, scris de grosime medie; numai cel principal rămâne plin și albastru */
+:root[data-aspect="2"] :is(button, a, label, select, input):is(.shadow-xs, .shadow-sm, .btn, .b-mic, .b-primar) { box-shadow: none; }
+:root[data-aspect="2"] :is(.btn, .b-mic, .b-primar, [data-slot="button"]) { border-radius: 7px; font-weight: 500; }
+:root[data-aspect="2"] .b-primar { background: var(--icc-primary); color: var(--icc-primary-foreground); }
+/* câmpul de căutare: gri, fără ramă și fără umbră */
+:root[data-aspect="2"] :is(input[type=search], .antet-cauta input) { background-color: var(--m2-camp); border-color: transparent; box-shadow: none; }
+/* panourile: linie subțire, fără umbră */
+:root[data-aspect="2"] :is(.stiva, .grila-cadru, .harta, .card, [data-slot="card"], .rounded-xl.border):not([role="dialog"], .harta.mare) { border-color: var(--m2-linie); border-radius: 10px; box-shadow: none; }
+/* insigne: dreptunghiuri mici, nu pastile */
+:root[data-aspect="2"] :is(.et, .eticheta, .filtru, .badge, [data-slot="badge"]) { border-radius: 5px; font-weight: 500; }
+:root[data-aspect="2"] :is(span, small, em).rounded-full:is(.px-1\.5, .px-2, .px-2\.5) { border-radius: 5px; }
+/* zilele și capetele de tabel */
+:root[data-aspect="2"] :is(th, .cap-zi) { font-weight: 500; letter-spacing: -.005em; }
