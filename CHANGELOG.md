@@ -4,6 +4,9 @@
 - Dosar nou `v2/`: așezarea comună a ecranelor (meniu, listă, fișă; coș și bon; tablă pe zile), peste jetoanele din v1.
   `v2/tema.css` = tema din v1 plus `v2/asezare.css`. Nimic din v1 nu se schimbă.
 - Regulile v2 se aplică numai în interiorul clasei `.icc2`, deci o pagină veche din aceeași aplicație rămâne cum e.
+- 23.12.2026: `v2/punte.css` trece o aplicație cu v1 la aspectul nou fără rescrierea paginilor, doar când pagina are
+  `<html data-aspect="2">`; `v2/meniu.js` (`<icc-meniu>`) desenează meniul: stânga pe calculator, coloană îngustă pe tabletă, bară jos
+  pe telefon. `v2/antet.js` și `v2/ui.js` sunt variantele Preact. `v2/stil.css` schimbă doar stilul, pentru aplicațiile cu meniul lor.
 - Versiunea din `package.json` se urcă la 2.0.0 abia când aspectul e aprobat; până atunci nicio aplicație nu îl folosește.
 
 ## v1.14.1 – 11.12.2026 (reparație)

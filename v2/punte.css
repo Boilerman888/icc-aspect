@@ -1,0 +1,207 @@
+/* icc-aspect v2 · punte.css – aspectul nou peste ecranele care există deja: antet, meniu, tabele, secțiuni, butoane, cifre.
+   Se aplică doar când pagina are <html data-aspect="2">. Se importă ULTIMA în app.in.css, după puntea proprie a aplicației:
+     @import "./aspect/v2/punte.css";   (sau "icc-aspect/v2/punte.css")
+   Aplicațiile care își păstrează meniul (Service, Instalații) iau din el doar stilul: antetul și meniul de aici cer header.a2 și <icc-meniu>.
+   Cuprins: 1 culori și scris · 2 antet · 3 meniu · 4 pagina · 5 secțiuni · 6 cifre · 7 tabele · 8 butoane, câmpuri, comutatoare
+            9 insigne și mesaje · 10 ferestre · 11 telefon · 12 tipar · 13 clasele Tailwind scrise direct în pagini */
+@source "./*.js";
+
+@layer components {
+
+/* ---------- 1. culori și scris ----------
+   Culoarea are un singur înțeles: roșu = depășit sau greșit, chihlimbar = atenție, verde = încheiat, albastru = acțiunea principală. */
+:root[data-aspect="2"] {
+  --font-sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif; --font-heading: var(--font-sans); --f-sans: var(--font-sans); --f-mono: var(--font-sans); --font-mono: var(--font-sans);
+  --icc-destructive: #b42318; --icc-destructive-foreground: #b42318; --icc-warning: #935a05; --icc-success: #0b7a4b;
+  --err: #b42318; --red: #b42318; --wip: #935a05; --amber: #935a05; --ok: #0b7a4b; --green: #0b7a4b; --info: #2f5bff; --blue: #2f5bff;
+  --m2-lat: #f5f5f6; --m2-rand: color-mix(in srgb, var(--icc-ink) 4%, transparent); --m2-ales: color-mix(in srgb, var(--icc-ink) 9%, transparent);
+  --m2-camp: color-mix(in srgb, var(--icc-ink) 6%, transparent); --m2-linie: var(--icc-border);
+  --m2-l: 226px; --m2-sus: 52px; --m2-jos: 0px;
+}
+:root[data-aspect="2"][data-theme="dark"] {
+  --icc-destructive: #ff8f85; --icc-destructive-foreground: #ff8f85; --icc-warning: #f0b429; --icc-success: #4cc38a;
+  --err: #ff8f85; --red: #ff8f85; --wip: #f0b429; --amber: #f0b429; --ok: #4cc38a; --green: #4cc38a; --info: #7d99ff; --blue: #7d99ff;
+  --m2-lat: #141414;
+}
+:root[data-aspect="2"] body { font-family: var(--font-sans); font-size: 14px; letter-spacing: 0; }
+:root[data-aspect="2"] :is(button, input, select, textarea, .mono, b.mono) { font-family: inherit; }
+:root[data-aspect="2"] :is(h1, h2, h3, h4) { font-family: inherit; }
+
+/* ---------- 2. antetul: o bandă de 52 px, cu linie subțire, fără pastila de sticlă ---------- */
+:root[data-aspect="2"] header.a2 {
+  position: sticky; top: 0; z-index: 40; display: block; width: auto; max-width: none; height: calc(var(--m2-sus) + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0;
+  background: var(--icc-background); border: 0; border-bottom: 1px solid var(--m2-linie); border-radius: 0; box-shadow: none; backdrop-filter: none; box-sizing: border-box; transition: none;
+}
+:root[data-aspect="2"] .a2-in { display: flex; align-items: center; gap: 12px; width: auto; max-width: none; height: calc(var(--m2-sus) - 1px); min-height: 0; margin: 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+:root[data-aspect="2"] .a2-dr { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+:root[data-aspect="2"] .a2 icc-aplicatie > a[href]:last-of-type:not([role]) { border-color: transparent; background: none; box-shadow: none; padding-inline: 6px; font-size: 15px; font-weight: 600; }
+:root[data-aspect="2"] .a2 icc-aplicatie > a[href]:not([role]):hover { background: var(--m2-rand); }
+
+/* ---------- 3. meniul ---------- */
+:root[data-aspect="2"] body:has(icc-meniu nav) { padding-left: var(--m2-l); }
+:root[data-aspect="2"] body:has(icc-meniu nav) header.a2 { margin-left: calc(-1 * var(--m2-l)); }
+icc-meniu { display: contents; }
+.m2-ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.m2-lat {
+  position: absolute; left: 0; top: 100%; width: var(--m2-l); height: calc(100dvh - var(--m2-sus) - env(safe-area-inset-top, 0px)); box-sizing: border-box; padding: 12px 10px;
+  display: flex; flex-direction: column; gap: 2px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--m2-lat); border-right: 1px solid var(--m2-linie);
+}
+.m2-a {
+  display: flex; align-items: center; gap: 10px; flex: none; width: 100%; min-height: 36px; margin: 0; padding: 0 10px; box-sizing: border-box; border: 0; border-radius: 8px; background: none;
+  color: var(--icc-foreground); font: 500 14px/1.25 var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.m2-a .m2-ic { color: var(--icc-muted-foreground); }
+.m2-a .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m2-a .n { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--icc-muted-foreground); font-variant-numeric: tabular-nums; }
+.m2-a:hover { background: var(--m2-rand); }
+.m2-a[aria-current="page"] { background: var(--m2-ales); }
+.m2-a[aria-current] .m2-ic:not(.m2-jos) { color: var(--icc-primary); }
+.m2-a:focus-visible { outline: 2px solid var(--icc-ring); outline-offset: -1px; box-shadow: none; }
+.m2-a .m2-jos { margin-left: auto; width: 16px; height: 16px; transition: rotate .16s; }
+.m2-a[aria-expanded="true"] .m2-jos { rotate: 180deg; }
+.m2-s { display: grid; gap: 1px; padding: 1px 0 6px; }
+.m2-s .m2-a { min-height: 32px; padding-left: 38px; font-weight: 400; } .m2-s .m2-a .m2-ic { display: none; }
+.m2-s .m2-a[aria-current="page"] { font-weight: 500; }
+
+/* tabletă și telefon culcat: coloană îngustă, numele mic sub iconiță */
+@media (min-width: 721px) and (max-width: 1080px) {
+  :root[data-aspect="2"] { --m2-l: 84px; }
+  .m2-lat { padding: 8px 6px; gap: 2px; }
+  .m2-lat .m2-a { position: relative; flex-direction: column; justify-content: center; gap: 4px; min-height: 54px; padding: 7px 2px; font-size: 11px; font-weight: 500; text-align: center; color: var(--icc-muted-foreground); }
+  .m2-lat .m2-a .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; white-space: normal; line-height: 1.2; }
+  .m2-lat .m2-a .m2-ic { width: 20px; height: 20px; }
+  .m2-lat .m2-a[aria-current] { color: var(--icc-foreground); }
+  .m2-lat .m2-a .m2-jos { position: absolute; right: 6px; top: 12px; width: 12px; height: 12px; rotate: -90deg; }
+  .m2-lat .m2-a .n { margin: 0; font-size: 10.5px; }
+}
+@media (min-width: 721px) and (max-height: 500px) { :root[data-aspect="2"] { --m2-sus: 44px; } .m2-lat .m2-a { min-height: 46px; padding-block: 4px; } }
+
+/* lista de lângă iconiță (tabletă) și foaia de jos (telefon) */
+.m2-corp { position: fixed; z-index: 60; width: 264px; max-height: calc(100dvh - 16px); box-sizing: border-box; overflow-y: auto; padding: 6px; border: 1px solid var(--m2-linie); border-radius: 12px; background: var(--icc-popover); box-shadow: 0 12px 32px rgb(0 0 0 / .16); }
+.m2-corp .m2-a { min-height: 40px; padding-block: 6px; font-weight: 500; } .m2-corp .m2-a .t { white-space: normal; }
+.m2-corp small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--icc-muted-foreground); }
+.m2-titlu { padding: 10px 10px 4px; font-size: 12.5px; font-weight: 500; color: var(--icc-muted-foreground); }
+
+/* telefon: bara de jos */
+@media (max-width: 720px) {
+  :root[data-aspect="2"] { --m2-l: 0px; --m2-jos: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  :root[data-aspect="2"] body:has(icc-meniu nav) { padding-bottom: calc(var(--m2-jos) + 8px); }
+  .m2-tel { position: fixed; z-index: 41; inset: auto 0 0; height: var(--m2-jos); box-sizing: border-box; display: flex; padding: 4px max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); background: var(--m2-lat); border-top: 1px solid var(--m2-linie); }
+  .m2-tel .m2-a { flex: 1 1 0; width: auto; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 0 2px; font-size: 11.5px; color: var(--icc-muted-foreground); }
+  .m2-tel .m2-a:is(:hover, [aria-current]) { background: none; } .m2-tel .m2-a[aria-current] { color: var(--icc-primary); }
+  .m2-tel .m2-a .m2-ic { width: 22px; height: 22px; } .m2-tel .m2-a .t { max-width: 100%; } .m2-tel .m2-a .n { display: none; }
+  .m2-foaie { position: fixed; inset: 0 0 var(--m2-jos); z-index: 41; display: flex; align-items: flex-end; background: rgb(0 0 0 / .32); }
+  .m2-corp { position: static; width: 100%; max-height: 70dvh; padding: 10px 10px 14px; border: 0; border-radius: 16px 16px 0 0; box-shadow: none; }
+  .m2-corp .m2-a { min-height: 48px; font-size: 16px; } .m2-titlu { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) { @media (max-width: 720px) { .m2-corp { animation: m2-sus .24s cubic-bezier(.2, .8, .2, 1); } } }
+
+@media (max-width: 1080px) { :root[data-aspect="2"] .a2 .clock { display: none; } }
+
+/* ---------- 4. pagina ---------- */
+:root[data-aspect="2"] body:has(icc-meniu nav) main { width: 100%; max-width: 1480px; margin: 0; padding: 20px 32px 56px; box-sizing: border-box; }
+:root[data-aspect="2"] body:has(icc-meniu nav) main main { padding-inline: 0; }
+@media (max-width: 1080px) { :root[data-aspect="2"] body:has(icc-meniu nav) main { padding: 18px 20px 48px; } }
+@media (max-width: 720px) { :root[data-aspect="2"] body:has(icc-meniu nav) main { padding: 14px 16px 28px; } }
+:root[data-aspect="2"] main h1 { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.018em; }
+:root[data-aspect="2"] main :is(h2, .card > h2, .card-dash h2) { color: var(--icc-foreground); font-size: 15px; line-height: 1.35; font-weight: 600; letter-spacing: -.008em; text-transform: none; }
+:root[data-aspect="2"] main h3 { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+:root[data-aspect="2"] main :is(.k, .lbl, .label, label, .muted, small, legend, .et) { letter-spacing: 0; text-transform: none; }
+:root[data-aspect="2"] footer.foot { padding: 0 32px 24px; border: 0; text-align: left; font-size: 12.5px; color: var(--icc-muted-foreground); background: none; }
+
+/* ---------- 5. secțiuni: o linie subțire deasupra, nu cutie cu ramă și umbră ---------- */
+:root[data-aspect="2"] main :is(.card, .dash, .panel, .bloc, .card-dash, .chart, .fisa, .formular, .obiect, .obiect-mycms, .help-sec, .team-card, .rs-item) {
+  padding-inline: 0; border: 0; border-top: 1px solid var(--m2-linie); border-radius: 0; background: none; box-shadow: none;
+}
+
+/* ---------- 6. cifrele: un singur rând, despărțite de linii, fără cutii ---------- */
+:root[data-aspect="2"] main :is(.stats, .kpis, .kp6, .cifre-sunat, .cifre-dash, .ckps, .zl-cifre, .mini-stats) { display: flex; flex-wrap: wrap; gap: 16px 0; margin-left: -20px; clip-path: inset(-4px -4px -4px 1px); border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-aspect="2"] main :is(.stats, .kpis, .kp6, .cifre-sunat, .cifre-dash, .ckps, .zl-cifre, .mini-stats) > * {
+  flex: 0 1 auto; min-width: 0; min-height: 0; margin: 0; padding: 0 20px; border: 0; border-left: 1px solid var(--m2-linie); border-radius: 0; background: none; box-shadow: none; transform: none; text-align: left; align-items: flex-start;
+}
+
+/* ---------- 7. tabele: fără ramă, linii subțiri, capul gri ---------- */
+:root[data-aspect="2"] main :is(.table-wrap, .table-wrap.flat, .tabel, .tabel-scroll) { border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-aspect="2"] main table:not(.foaie *, .c-paper *, .doc *, .grila) {
+  & th { height: 36px; background: var(--icc-background); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--icc-muted-foreground); }
+  & thead th { border-bottom: 1px solid var(--m2-linie); }
+  & :is(td, th):first-child { padding-left: 0; } & :is(td, th):last-child { padding-right: 0; }
+  & tbody tr:nth-child(even) > td { background-color: transparent; }
+  & td { border-color: var(--m2-linie); font-variant-numeric: tabular-nums; }
+  & tfoot :is(td, th) { background: var(--icc-background); font-weight: 600; color: var(--icc-foreground); border-top: 1px solid color-mix(in srgb, var(--icc-ink) 30%, transparent); }
+}
+
+/* ---------- 8. butoane, câmpuri, comutatoare ---------- */
+:root[data-aspect="2"] .btn { box-shadow: none; font-weight: 500; letter-spacing: 0; }
+:root[data-aspect="2"] main :is(.input, input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea):not(.foaie *) { box-shadow: none; }
+:root[data-aspect="2"] input[type=search] { background-color: var(--m2-camp); border-color: transparent; }
+:root[data-aspect="2"] :is(.seg, .vederi, .mt-seg, main .chips) { background: var(--m2-camp); border-radius: 8px; padding: 2px; }
+:root[data-aspect="2"] :is(.seg button.on, .vederi button.activ, .mt-seg button.on, main .chips > .chip.on) { background: var(--icc-card); box-shadow: 0 1px 2px rgb(0 0 0 / .14); border-color: transparent; }
+:root[data-aspect="2"][data-theme="dark"] :is(.seg button.on, .vederi button.activ, .mt-seg button.on, main .chips > .chip.on) { background: #3a3a3a; }
+/* un singur buton plin pe ecran: pe rândurile tabelelor acțiunea e cu contur; ștergerea e roșie doar la scris */
+:root[data-aspect="2"] main :is(td, li) :is(.btn.primar-mic, .btn.primary, button.primary, .btn.prim) { background: var(--icc-card); border: 1px solid var(--m2-linie); color: var(--icc-foreground); }
+:root[data-aspect="2"] main :is(td, li) :is(.btn.primar-mic, .btn.primary, button.primary, .btn.prim):hover { background: var(--m2-rand); }
+:root[data-aspect="2"] main :is(td, li) .btn.danger { background: none; border-color: transparent; color: var(--icc-destructive); }
+:root[data-aspect="2"] main :is(td, li) .btn.danger:hover { background: color-mix(in srgb, var(--icc-destructive) 10%, transparent); }
+/* alegerea dintr-un șir de butoane (perioade, filtre): gri, nu albastru */
+:root[data-aspect="2"] main :is(.btn.mic.activ, .btn.mic.primar-mic) { background: var(--m2-ales); border-color: transparent; color: var(--icc-foreground); }
+/* filele unei fișe: text simplu, linie sub cea aleasă */
+@media (min-width: 40rem) {
+  :root[data-aspect="2"] main .tabs { display: flex; gap: 22px; padding: 0; border: 0; border-bottom: 1px solid var(--m2-linie); border-radius: 0; background: none; }
+  :root[data-aspect="2"] main .tabs > .tab { height: 38px; margin: 0 0 -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; font-size: 14px; font-weight: 500; color: var(--icc-muted-foreground); }
+  :root[data-aspect="2"] main .tabs > .tab.on { border-bottom-color: var(--icc-primary); color: var(--icc-foreground); }
+}
+
+/* ---------- 9. insigne și mesaje ---------- */
+:root[data-aspect="2"] :is(.badge, .tag, .eticheta, .pill, .chip.xs) { font-weight: 500; letter-spacing: 0; text-transform: none; }
+:root[data-aspect="2"] main .msg { border: 0; border-radius: 8px; padding: 10px 12px; box-shadow: none; }
+
+:root[data-aspect="2"] main :is(.note:not(.me), .nota-gri) { background: var(--m2-rand); border: 0; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 400; color: var(--icc-muted-foreground); }
+:root[data-aspect="2"] main table tr.day > td { background: none; padding-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--icc-foreground); }
+/* o listă de rânduri: linii subțiri între ele, nu câte o cutie pentru fiecare; clasa se pune pe rând */
+:root[data-aspect="2"] main .m2-rand { border: 0; border-top: 1px solid var(--m2-linie); border-radius: 0; background: none; box-shadow: none; padding-inline: 0; }
+:root[data-aspect="2"] main .eyebrow:has(+ h1) { display: none; }
+
+/* ---------- 10. ferestre ---------- */
+:root[data-aspect="2"] .modal { border-radius: 14px; box-shadow: 0 24px 64px rgb(0 0 0 / .24); }
+
+/* ---------- 11. telefon ---------- */
+@media (max-width: 720px) {
+  :root[data-aspect="2"] main :is(.stats, .kpis, .kp6, .cifre-sunat, .cifre-dash, .ckps, .zl-cifre, .mini-stats) { display: grid; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-left: 0; clip-path: none; }
+  :root[data-aspect="2"] main :is(.stats, .kpis, .kp6, .cifre-sunat, .cifre-dash, .ckps, .zl-cifre, .mini-stats) > * { padding: 0; border: 0; }
+  :root[data-aspect="2"] footer.foot { padding: 0 16px 16px; }
+  :root[data-aspect="2"] main :is(input:not([type=checkbox], [type=radio]), select, textarea):not(.foaie *) { font-size: 16px; }
+}
+
+/* ---------- 12. tipar ---------- */
+@media print { icc-meniu, header.a2 { display: none !important; } :root[data-aspect="2"] body:has(icc-meniu nav) { padding: 0; } }
+}
+
+/* ---------- 13. clasele Tailwind scrise direct în pagini (cutii, umbre, pastile): fără strat, ca să bată clasele de pe element ---------- */
+:root[data-aspect="2"] main :is(.rounded-xl, .rounded-lg).border:is(.bg-card, .shadow-sm):not(.icq-corp *, [role="dialog"], [role="dialog"] *) { border-width: 1px 0 0; border-radius: 0; background-color: transparent; box-shadow: none; }
+:root[data-aspect="2"] main :is(.shadow-xs, .shadow-sm):not([role="dialog"], [role="dialog"] *, .seg *, [role="tablist"] *) { box-shadow: none; }
+:root[data-aspect="2"] main .rounded-full:is(span, small, em, b).px-2, :root[data-aspect="2"] main .rounded-full:is(span, small, em, b):is(.px-1\.5, .px-2\.5) { border-radius: 6px; }
+:root[data-aspect="2"] .a2 icc-aplicatie > a[href]:last-of-type { height: 32px; border-color: transparent; border-radius: 8px; background: none; box-shadow: none; padding-inline: 6px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+:root[data-aspect="2"] .a2 icc-aplicatie > a[href]:last-of-type:hover { background: var(--m2-rand); }
+/* zi / noapte: aceeași iconiță desenată peste tot, în locul semnului ☀ */
+:root[data-aspect="2"] .a2 .tema-btn { display: inline-flex; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; font-size: 0; align-items: center; justify-content: center; cursor: pointer; }
+:root[data-aspect="2"] .a2 .tema-btn:hover { background: var(--m2-rand); }
+:root[data-aspect="2"] .a2 .tema-btn::before {
+  content: ""; width: 17px; height: 17px; background: var(--icc-foreground); mask: var(--m2-tema) center / contain no-repeat;
+  --m2-tema: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
+}
+:root[data-aspect="2"][data-theme="dark"] .a2 .tema-btn::before { --m2-tema: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E"); }
+:root[data-aspect="2"] main :is(td, li) :is(button, a).bg-primary { background: var(--icc-card); border-color: var(--m2-linie); color: var(--icc-foreground); }
+:root[data-aspect="2"] main :is(td, li) :is(button, a).bg-primary:hover { background: var(--m2-rand); }
+:root[data-aspect="2"] main :is(td, li) :is(button, a).bg-destructive { background: none; border-color: transparent; color: var(--icc-destructive); }
+:root[data-aspect="2"] main :is(td, li) :is(button, a).bg-destructive:hover { background: color-mix(in srgb, var(--icc-destructive) 10%, transparent); }
+:root[data-aspect="2"] main :is(.font-mono, .mono):not(pre, code, pre *) { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  /* antetul: rămân numele aplicației, tema și omul; întrebările sunt deja în banda de sub antet */
+  :root[data-aspect="2"] body:has(.icq-bara) .a2 .icq-loc { display: none; }
+  :root[data-aspect="2"] .a2-in { gap: 6px; } :root[data-aspect="2"] .a2-dr { gap: 4px; }
+  :root[data-aspect="2"] .a2-dr > a:has(> svg + span) > svg { display: none; }
+  /* Vasile și Tasker, când plutesc: deasupra barei de jos, nu peste ea */
+  :root[data-aspect="2"] body:has(icc-meniu nav) :is(.icv-fab:not(.icc-doc *), .ict-grp:not(.icc-doc *)) { bottom: calc(var(--m2-jos) + 12px); }
+}
+@keyframes m2-sus { from { transform: translateY(100%); } }

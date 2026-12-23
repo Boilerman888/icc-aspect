@@ -19,6 +19,8 @@ Tema vine din [dashboardcn](https://github.com/NoahGdev/dashboardcn) (MIT), adap
 | `v1/tasker.js` | `<icc-tasker aplicatie="…">`: widgetul de sarcini Tasker (fața + contorul x/y lângă Vasile, panoul cu sarcinile mele, butonul spre aplicația Sarcini); se dă `el.sb = supabase`; are stilurile lui; exclusiv cu Vasile | toate aplicațiile cu logarea comună |
 | `v1/doc.js` | Locul din antet pentru Vasile și Tasker pe telefon (în stânga lui `<icc-utilizator>`); îl folosesc singure `vasile.js` și `tasker.js` | intern |
 | `v2/tema.css`, `v2/asezare.css` | **Ciornă, neaprobată.** Tema din v1 plus așezarea nouă a ecranelor, doar în interiorul clasei `.icc2` | nicio aplicație încă |
+| `v2/punte.css`, `v2/meniu.js`, `v2/antet.js`, `v2/ui.js`, `v2/iconite.js` | **Ciornă, neaprobată.** Aspectul nou pentru aplicațiile care au deja v1: meniu în stânga pe calculator, coloană îngustă pe tabletă, bară jos pe telefon. Pornește doar cu `<html data-aspect="2">` | doar adresele de probă |
+| `v2/stil.css` | **Ciornă, neaprobată.** Doar stilul nou (scris, culori, butoane), fără meniu și fără așezare nouă | doar adresele de probă ale aplicațiilor care își păstrează meniul |
 
 Noaptea se aprinde cu `data-theme="dark"` pe `<html>` (pus de `tema-icc.js` al fiecărei aplicații) sau cu clasa `.dark`.
 

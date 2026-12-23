@@ -27,7 +27,13 @@
     "./v1/doc.js": "./v1/doc.js",
     "./v1/intrebari.js": "./v1/intrebari.js",
     "./v2/tema.css": "./v2/tema.css",
-    "./v2/asezare.css": "./v2/asezare.css"
+    "./v2/asezare.css": "./v2/asezare.css",
+    "./v2/punte.css": "./v2/punte.css",
+    "./v2/stil.css": "./v2/stil.css",
+    "./v2/meniu.js": "./v2/meniu.js",
+    "./v2/antet.js": "./v2/antet.js",
+    "./v2/ui.js": "./v2/ui.js",
+    "./v2/iconite.js": "./v2/iconite.js"
   },
   "scripts": {
     "verifica": "node verifica.mjs"
