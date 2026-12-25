@@ -5,7 +5,9 @@ const versiuni = readdirSync('.').filter((d) => /^v\d+$/.test(d) && statSync(d).
 for (const v of versiuni) {
   for (const f of readdirSync(v).filter((f) => f.endsWith('.js'))) execSync(`node --check ${v}/${f}`, { stdio: 'inherit' });
   mkdirSync('.proba', { recursive: true });
-  writeFileSync(`.proba/${v}.css`, `@import "tailwindcss";\n@import "../${v}/tema.css";\n${existsSync(`${v}/punte.css`) ? `@import "../${v}/punte.css";\n` : ""}`);
+  const importClasic = existsSync(`${v}/clasic.css`) ? `@layer legacy, theme, base, components, utilities;\n@import "../${v}/clasic.css" layer(legacy);\n` : "";
+  const importPunte = existsSync(`${v}/punte.css`) ? `@import "../${v}/punte.css";\n` : "";
+  writeFileSync(`.proba/${v}.css`, `${importClasic}@import "tailwindcss";\n@import "../${v}/tema.css";\n${importPunte}`);
   execSync(`npx tailwindcss -i .proba/${v}.css -o .proba/${v}.out.css`, { stdio: 'inherit' });
   const n = statSync(`.proba/${v}.out.css`).size;
   if (n < 10000) throw new Error(`${v}: CSS prea mic (${n} B)`);
