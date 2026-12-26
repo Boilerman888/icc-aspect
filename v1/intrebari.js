@@ -65,7 +65,7 @@ const STIL = `
   --q-acc:var(--icc-accent,rgba(237,237,237,.06));--q-rosu:#f87171;--q-gal:#fbbf24;--q-galbg:#2a2210;--q-galbd:#6b5214;--q-verde:#4ade80;--q-verdebg:#0f2a1a;--q-verdebd:#22643b}
 .icq *{box-sizing:border-box}.icq button{font:inherit;color:inherit;cursor:pointer}
 .icq-loc{display:inline-flex;align-items:center;align-self:center}.icq-loc:empty{display:none}
-.icq-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--q-galbd);
+.icq-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:calc(var(--icc-radius, 0.625rem) * 0.8);border:1px solid var(--q-galbd);
   background:var(--q-galbg);color:var(--q-gal);font-weight:600;font-size:12.5px;white-space:nowrap;margin-right:8px}
 .icq-chip.urgent{border-color:color-mix(in srgb,var(--q-rosu) 45%,transparent);background:color-mix(in srgb,var(--q-rosu) 10%,var(--q-bg));color:var(--q-rosu)}
 .icq-chip.verde{border-color:var(--q-verdebd);background:var(--q-verdebg);color:var(--q-verde)}
@@ -83,7 +83,7 @@ const STIL = `
 .icq-hd{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--q-bd);flex-shrink:0}
 .icq-hd .ic{width:32px;height:32px;border-radius:8px;background:color-mix(in srgb,var(--q-pri) 12%,transparent);color:var(--q-pri);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .icq-hd .tt{flex:1;min-width:0}
-.icq-hd h3{margin:0;font-size:15.5px;font-weight:650;line-height:1.3;text-wrap:balance;color:var(--q-fg)}
+.icq-hd h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.3;text-wrap:balance;color:var(--q-fg)}
 .icq-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:12px;color:var(--q-mut);align-items:center}
 .icq-tag{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:5px;font-size:11.5px;font-weight:600;background:var(--q-acc);color:var(--q-fg)}
 .icq-tag.rosu{background:color-mix(in srgb,var(--q-rosu) 13%,transparent);color:var(--q-rosu)}
@@ -96,7 +96,7 @@ const STIL = `
 .icq-desc a{color:var(--q-pri)}
 .icq-anunt{font-size:14.5px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}.icq-anunt a{color:var(--q-pri)}
 .icq-alt{font-size:13px;border:1px solid var(--q-galbd);background:var(--q-galbg);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.icq-sec{font-weight:650;font-size:13.5px;padding-top:4px;border-top:1px solid var(--q-bd);margin-top:2px}
+.icq-sec{font-weight:600;font-size:13.5px;padding-top:4px;border-top:1px solid var(--q-bd);margin-top:2px}
 .icq-sec small{display:block;font-weight:400;font-size:12px;color:var(--q-mut);white-space:pre-line}
 .icq-q label.t{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px;overflow-wrap:anywhere;white-space:pre-line}
 .icq-q label.t span{color:var(--q-mut);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
@@ -135,14 +135,14 @@ const STIL = `
 .icq-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483200;background:var(--q-fg);color:var(--q-bg);padding:9px 14px;border-radius:9px;
   font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;max-width:calc(100% - 32px)}
 /* panoul lui Ion */
-.icq-adm h4{margin:2px 0 0;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--q-mut)}
+.icq-adm h4{margin:2px 0 0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--q-mut)}
 .icq-set{border:1px solid var(--q-bd);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--q-card)}
 .icq-set.nou{border-color:var(--q-verdebd);box-shadow:0 0 0 1px var(--q-verdebd)}
 .icq-set .r1{display:flex;gap:8px;align-items:flex-start}.icq-set .r1 b{flex:1;font-size:13.5px}
 .icq-set .mt{font-size:12px;color:var(--q-mut)}
 .icq-qa{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;margin:2px 0}
 .icq-qa .n{color:var(--q-mut);font-variant-numeric:tabular-nums}.icq-qa .qq{color:var(--q-mut)}.icq-qa .rr{font-weight:600;white-space:pre-line;margin-bottom:5px}
-.icq-qa .sec{grid-column:1/-1;font-weight:650;margin-top:4px}
+.icq-qa .sec{grid-column:1/-1;font-weight:600;margin-top:4px}
 .icq-set details summary{cursor:pointer;font-size:12.5px;color:var(--q-pri)}
 .icq-gol{color:var(--q-mut);font-size:13px}
 `;

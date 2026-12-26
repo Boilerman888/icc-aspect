@@ -1,5 +1,12 @@
 # Istoric versiuni
 
+## v1.14.2 – 26.12.2026 (reparație)
+- Curățare repo public (`v1/vasile.js`, `v1/cont.js`): eliminate exemplele cu nume reale și referințele interne la roluri din comentarii; înlocuite cu exemple și formulări generice.
+- Conformitate `REGULI.md`:
+  - `v1/intrebari.js`: `.icq-chip` trece de la colțuri tip pastilă (`999px`) la colțurile temei (`calc(var(--icc-radius, 0.625rem) * 0.8)`, `rounded-md`); greutățile de font peste `600` coborâte la `600`.
+  - `v1/tasker.js`: toate greutățile `font-weight: 700` coborâte la `600` (maxim semibold).
+- `verifica.mjs`: adăugate verificări automate pentru conformitatea cu `REGULI.md` (fără `999px` pe chip-uri, fără `font-weight` peste `600` în piesele `v1/*.js`) și igiena repo-ului public (fără emailuri, telefoane, chei sau exemple cu nume reale).
+
 ## v1.14.1 – 11.12.2026 (reparație)
 - `intrebari.js`: pe telefon, bara „N întrebări de la Ion · Răspunde” nu mai acoperă meniul „Aplicațiile tale” (sau meniul contului)
   deschis din antet (Ion, 11.12). Bara primește un strat imediat sub antet (z-index-ul antetului minus 1), deci meniurile din antet
