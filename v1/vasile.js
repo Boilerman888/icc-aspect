@@ -13,7 +13,7 @@
 //   import 'icc-aspect/v1/vasile.js';                       // sau <script type="module" src="…/v1/vasile.js">
 //   <icc-vasile aplicatie="ops"></icc-vasile>               // codul aplicației din Portal
 //   el.sb = supabase;                                        // clientul Supabase al aplicației (logarea comună)
-//   el.context = () => ({ pagina: 'Clienți', selectat: 'Ionescu Andrei' });   // opțional: ce vede omul pe ecran
+//   el.context = () => ({ pagina: 'Clienți', selectat: 'Client Exemplu' });   // opțional: ce vede omul pe ecran
 // Atribute opționale: sus="68" (unde începe panoul, în px, sub antet), fata="…jpg", portret="…jpg", url="https://….supabase.co".
 // Evenimente: pe window, „icc-vasile” cu detail { deschis } (ex. Service ascunde harta cât e deschis);
 // pe <html> clasa „icc-vasile-deschis” cât e deschis.
@@ -191,7 +191,7 @@ class IccVasile extends HTMLElement {
       this._uid = s.user.id;
       const { data: eu } = await this._sb.schema('portal').rpc('eu');
       this._vizibil = !!eu && (eu.admin || (eu.stare === 'aprobat' && (eu.aplicatii || []).some((a) => a.acces)));
-      // v1.6.1: regula de pe server (azi: instalatorii nu au Vasile în aplicații); la eroare decide tot serverul, la prima cerere
+      // v1.6.1: verificarea accesului se face pe server; la eroare decide tot serverul, la prima cerere
       if (this._vizibil && !eu.admin) {
         const { data: ok, error } = await this._sb.schema('portal').rpc('vasile_web_permis');
         if (!error && ok === false) this._vizibil = false;
@@ -253,7 +253,7 @@ class IccVasile extends HTMLElement {
       this._sesiune = j.sesiune; this._mesaje = j.mesaje || []; this._areOpus = !!j.opus; this._scrie = !!j.scrie; this._incarcat = true;
     } catch (e) { this._eroare = e.message || 'Vasile nu răspunde acum.'; }
     this._seIncarca = false;
-    // butonul ✦ Opus apare doar după ce funcția spune că omul îl are (Palade, Andreea, Ion, în Oferte): panoul se redesenează, textul scris rămâne
+    // butonul ✦ Opus apare doar pentru utilizatorii cu drept activat din funcția server: panoul se redesenează, textul scris rămâne
     if (this._deschis && this._areOpus && !this.querySelector('.icv-opus')) {
       const t = this.querySelector('.icv-ta')?.value || '';
       this.deseneaza();

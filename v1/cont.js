@@ -6,7 +6,7 @@
 //
 // <icc-aplicatie nume="Oferte" acasa="#/registru" cod="oferte" [sigla-luminoasa="/logo-light.png" sigla-intunecata="/logo-dark.png"]>
 //   proprietăți: .sb = clientul Supabase (lista vine din portal.eu(), la prima deschidere) sau .aplicatii = [{ cod, nume, url, acces, stare }]
-// <icc-utilizator nume="Ion Zaifu" detaliu="ion@… · Admin" versiune="Oferte 2.4" [fara-biblioteca]>
+// <icc-utilizator nume="Prenume Nume" detaliu="utilizator@… · Rol" versiune="Aplicație 2.4" [fara-biblioteca]>
 //   proprietăți: .elemente = [{ label, href, onClick, nou } sau { titlu }] (null-urile se sar), .onIesi = () => …   (sau evenimentul „iesire”)
 import { cx, popover, menuItem } from './ui.js';
 import { pazaMfa } from './mfa.js'; // codul de pe telefon (MFA), Ion 14.11.2026
