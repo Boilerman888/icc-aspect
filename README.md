@@ -13,8 +13,11 @@ Tema vine din [dashboardcn](https://github.com/NoahGdev/dashboardcn) (MIT), adap
 | `v1/ui.js` | Piesele de ecran (buton, card, câmp, listă, tabel, comutator, fereastră, meniu) ca șiruri de clase | Preact și React |
 | `v1/piese.js` | Meniul derulant „Mai multe” | aplicațiile Preact |
 | `v1/antet.js` | Antetul aplicației (bandă → pastilă la derulare, meniu pe telefon, comutator zi/noapte) | aplicațiile Preact |
+| `v1/cont.js` | Piesele barei compacte (`<icc-aplicatie>` și `<icc-utilizator>`: lista aplicațiilor, meniul contului, versiune, ieșire) | toate aplicațiile cu logarea comună |
 | `v1/clasic.css` | Tema ICC v2 pentru clasele vechi (culori, câmpuri, liste, carduri, tabele, ferestre); se importă în stratul `legacy` | aplicațiile Preact cu stiluri vechi |
 | `v1/punte.css` | Aduce paginile vechi (clasele din style.css / tema-icc) la regulile aspectului; vezi REGULI.md | aplicațiile Preact cu stiluri vechi |
+| `v1/mfa.js` | Verificarea codului de pe telefon (`pazaMfa`) și activarea cu cod QR (`activareMfa`) | toate aplicațiile cu logarea comună |
+| `v1/intrebari.js` | Întrebările și anunțurile interne în antet/fereastră (timp real, trimitere parțială, istoric) | toate aplicațiile cu logarea comună |
 | `v1/vasile.js` | `<icc-vasile aplicatie="…">`: asistentul AI Vasile (fața în colț pe tabletă și calculator, mică în antet pe telefon; panoul plutitor); se dă `el.sb = supabase`, opțional `el.context`; are stilurile lui | toate aplicațiile |
 | `v1/tasker.js` | `<icc-tasker aplicatie="…">`: widgetul de sarcini Tasker (fața + contorul x/y lângă Vasile, panoul cu sarcinile mele, butonul spre aplicația Sarcini); se dă `el.sb = supabase`; are stilurile lui; exclusiv cu Vasile | toate aplicațiile cu logarea comună |
 | `v1/doc.js` | Locul din antet pentru Vasile și Tasker pe telefon (în stânga lui `<icc-utilizator>`); îl folosesc singure `vasile.js` și `tasker.js` | intern |
@@ -25,7 +28,7 @@ Noaptea se aprinde cu `data-theme="dark"` pe `<html>` (pus de `tema-icc.js` al f
 
 1. În `package.json` al aplicației, versiunea e fixată pe o etichetă:
    ```json
-   "devDependencies": { "icc-aspect": "https://codeload.github.com/Boilerman888/icc-aspect/tar.gz/refs/tags/v1.2.2" }
+   "devDependencies": { "icc-aspect": "https://codeload.github.com/Boilerman888/icc-aspect/tar.gz/refs/tags/v1.14.1" }
    ```
    (arhiva etichetei, cu amprentă în package-lock.json: nu cere git sau chei la publicare).
 2. În CSS-ul de intrare al aplicației (Tailwind v4):

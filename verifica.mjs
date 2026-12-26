@@ -54,7 +54,9 @@ for (const v of versiuni) {
     throw new Error(`${v}: lipsește node_modules/.bin/tailwindcss — rulează npm ci pentru verificarea Tailwind`);
   }
   mkdirSync('.proba', { recursive: true });
-  writeFileSync(`.proba/${v}.css`, `@import "tailwindcss";\n@import "../${v}/tema.css";\n${existsSync(`${v}/punte.css`) ? `@import "../${v}/punte.css";\n` : ""}`);
+  const importClasic = existsSync(`${v}/clasic.css`) ? `@layer legacy, theme, base, components, utilities;\n@import "../${v}/clasic.css" layer(legacy);\n` : "";
+  const importPunte = existsSync(`${v}/punte.css`) ? `@import "../${v}/punte.css";\n` : "";
+  writeFileSync(`.proba/${v}.css`, `${importClasic}@import "tailwindcss";\n@import "../${v}/tema.css";\n${importPunte}`);
   execSync(`npx tailwindcss -i .proba/${v}.css -o .proba/${v}.out.css`, { stdio: 'inherit' });
   const n = statSync(`.proba/${v}.out.css`).size;
   if (n < 10000) throw new Error(`${v}: CSS prea mic (${n} B)`);
